@@ -1,7 +1,9 @@
 import { useState, type SubmitEvent } from "react";
-import { FaGithubAlt } from "react-icons/fa6";
 
 import { useQuery } from "@tanstack/react-query";
+
+import { fetchGithubUser } from "../api/github";
+import UserCard from "./UserCard";
 
 export default function UserSearch() {
   const [username, setUsername] = useState("");
@@ -9,17 +11,13 @@ export default function UserSearch() {
 
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["users", submittedUsername],
-    queryFn: async () => {
-      const res = await fetch(
-        `${import.meta.env.VITE_GITHUB_API_URL}/users/${submittedUsername}`,
-      );
+    queryFn: () => fetchGithubUser(submittedUsername),
 
-      if (!res.ok) throw new Error("User not found");
+    // queryFn: ({ queryKey }) => {
+    //   const [, submittedUsername] = queryKey;
+    //   return fetchGithubUser(submittedUsername);
+    // },
 
-      const data = await res.json();
-      console.log(data);
-      return data;
-    },
     enabled: !!submittedUsername,
     staleTime: 1000 * 60 * 10,
   });
@@ -45,23 +43,10 @@ export default function UserSearch() {
       </form>
 
       {isLoading && <p className="status">Loading...</p>}
+
       {isError && <p className="status error">{error.message}</p>}
 
-      {data && (
-        <div className="user-card">
-          <img src={data.avatar_url} alt={data.name} className="avatar" />
-          <h2>{data.name || data.login}</h2>
-          <p className="bio">{data.bio}</p>
-          <a
-            href={data.html_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="profile-btn"
-          >
-            <FaGithubAlt /> View Github Profile
-          </a>
-        </div>
-      )}
+      {data && <UserCard user={data} />}
     </>
   );
 }
