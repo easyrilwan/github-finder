@@ -1,5 +1,4 @@
 import { useState, type SubmitEvent } from "react";
-import { FaClock, FaUser } from "react-icons/fa6";
 
 import { useQuery } from "@tanstack/react-query";
 
@@ -22,7 +21,7 @@ export default function UserSearch() {
     // },
 
     enabled: !!submittedUsername,
-    staleTime: 1000 * 60 * 1000,
+    // staleTime: 1000 * 60 * 5,
   });
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
