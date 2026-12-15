@@ -5,7 +5,12 @@ import type { GithubUser } from "../types";
 export default function UserCard({ user }: { user: GithubUser }) {
   return (
     <div className="user-card">
-      <img src={user.avatar_url} alt={user.name} className="avatar" />
+      <img
+        src={user.avatar_url}
+        alt={user.name}
+        className="avatar"
+        loading="lazy"
+      />
 
       <h2>{user.name || user.login}</h2>
 

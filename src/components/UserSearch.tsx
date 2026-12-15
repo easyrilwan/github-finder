@@ -1,4 +1,4 @@
-import { useState, type SubmitEvent } from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 
 import { useQuery } from "@tanstack/react-query";
 
@@ -8,20 +8,27 @@ import UserCard from "./UserCard";
 
 export default function UserSearch() {
   const [username, setUsername] = useState("");
+
   const [submittedUsername, setSubmittedUsername] = useState("");
-  const [recentUsers, setRecentUsers] = useState<string[]>([]);
+
+  const [recentUsers, setRecentUsers] = useState<string[]>(() => {
+    const stored = localStorage.getItem("recentUsers");
+    return stored ? JSON.parse(stored) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("recentUsers", JSON.stringify(recentUsers));
+  }, [recentUsers]);
 
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["users", submittedUsername],
     queryFn: () => fetchGithubUser(submittedUsername),
-
     // queryFn: ({ queryKey }) => {
     //   const [, submittedUsername] = queryKey;
     //   return fetchGithubUser(submittedUsername);
     // },
-
     enabled: !!submittedUsername,
-    // staleTime: 1000 * 60 * 5,
+    staleTime: 1000 * 60 * 5,
   });
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
