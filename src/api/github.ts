@@ -8,16 +8,16 @@ export const fetchGithubUser = async (username: string) => {
   const data = await res.json();
   console.log(data);
 
-  // if (!res.ok) {
-  //   console.error("GitHub API Error:", {
-  //     status: res.status,
-  //     message: data.message,
-  //     remaining: res.headers.get("x-ratelimit-remaining"),
-  //     reset: res.headers.get("x-ratelimit-reset"),
-  //   });
-
-  //   throw new Error(data.message || "Failed to fetch GitHub user");
-  // }
-
   return data;
 };
+
+// if (!res.ok) {
+//   console.error("GitHub API Error:", {
+//     status: res.status,
+//     message: data.message,
+//     remaining: res.headers.get("x-ratelimit-remaining"),
+//     reset: res.headers.get("x-ratelimit-reset"),
+//   });
+
+//   throw new Error(data.message || "Failed to fetch GitHub user");
+// }
