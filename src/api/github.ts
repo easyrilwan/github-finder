@@ -19,18 +19,7 @@ export const searchGithubUser = async (query: string) => {
   if (!res.ok) throw new Error("User not found");
 
   const data = await res.json();
-  console.log(data);
+  console.log(data.items);
 
   return data.items;
 };
-
-// if (!res.ok) {
-//   console.error("GitHub API Error:", {
-//     status: res.status,
-//     message: data.message,
-//     remaining: res.headers.get("x-ratelimit-remaining"),
-//     reset: res.headers.get("x-ratelimit-reset"),
-//   });
-
-//   throw new Error(data.message || "Failed to fetch GitHub user");
-// }

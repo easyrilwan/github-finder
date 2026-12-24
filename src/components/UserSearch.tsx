@@ -25,10 +25,6 @@ export default function UserSearch() {
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["users", submittedUsername],
     queryFn: () => fetchGithubUser(submittedUsername),
-    // queryFn: ({ queryKey }) => {
-    //   const [, submittedUsername] = queryKey;
-    //   return fetchGithubUser(submittedUsername);
-    // },
     enabled: !!submittedUsername,
     staleTime: 1000 * 60 * 5,
   });
@@ -37,17 +33,15 @@ export default function UserSearch() {
   const { data: suggestions } = useQuery({
     queryKey: ["github-user-suggestions", debouncedUsername],
     queryFn: () => searchGithubUser(debouncedUsername),
-    // queryFn: ({ queryKey }) => {
-    //   const [, submittedUsername] = queryKey;
-    //   return fetchGithubUser(submittedUsername);
-    // },
     enabled: debouncedUsername.length > 1,
   });
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmed = username.trim();
+
     if (!trimmed) return;
+
     setSubmittedUsername(trimmed);
     setUsername("");
 
@@ -67,9 +61,7 @@ export default function UserSearch() {
         <div className="dropdown-wrapper">
           <input
             type="text"
-            name=""
-            id=""
-            placeholder="Enter Github Username"
+            placeholder="Enter Github Username..."
             value={username}
             onChange={(e) => {
               const val = e.target.value;
@@ -116,12 +108,3 @@ export default function UserSearch() {
     </>
   );
 }
-
-// console.log("Status:", res.status);
-// console.log("Rate limit:", res.headers.get("x-ratelimit-limit"));
-// console.log("Remaining:", res.headers.get("x-ratelimit-remaining"));
-// console.log("Reset:", res.headers.get("x-ratelimit-reset"));
-// console.log("Response:", data);
-
-// if (!res.ok) throw new Error(data.message || "Something is wrong");
-// return data;
