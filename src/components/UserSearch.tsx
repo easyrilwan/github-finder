@@ -22,7 +22,7 @@ export default function UserSearch() {
   const [showSuggestion, setShowSuggestions] = useState(false);
 
   // Query To Fetch Specific User
-  const { data, isLoading, isError, error } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["users", submittedUsername],
     queryFn: () => fetchGithubUser(submittedUsername),
     enabled: !!submittedUsername,
@@ -73,7 +73,19 @@ export default function UserSearch() {
           {showSuggestion && suggestions?.length > 0 && (
             <ul className="suggestions">
               {suggestions.slice(0, 5).map((user: GithubUser) => (
-                <li key={user.login}>
+                <li
+                  key={user.login}
+                  onClick={() => {
+                    setUsername(user.login);
+                    setShowSuggestions(false);
+
+                    if (submittedUsername !== user.login) {
+                      setSubmittedUsername(user.login);
+                    } else {
+                      refetch();
+                    }
+                  }}
+                >
                   <img
                     src={user.avatar_url}
                     alt={user.login}
