@@ -4,7 +4,6 @@ import { useDebounce } from "use-debounce";
 import { useQuery } from "@tanstack/react-query";
 
 import { fetchGithubUser, searchGithubUser } from "../api/github";
-import type { GithubUser } from "../types";
 import RecentSearches from "./RecentSearches";
 import SuggestionDropdown from "./SuggestionDropdown";
 import UserCard from "./UserCard";
